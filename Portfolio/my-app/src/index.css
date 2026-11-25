@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+:root {
+  --space-black: #030303;
+  --deep-black: #080808;
+  --charcoal: #171717;
+  --silver: #858585;
+  --soft-white: #d8d8d8;
+  --pure-white: #ffffff;
+}
+
+/*the colors for heading ,text, borders,cards,logo */
+/* MONOCHROME GALAXY DESIGN SYSTEM */
+
+@theme {
+  /* Background */
+  --color-space: #030303;
+  --color-space-dark: #080808;
+  --color-space-card: #111111;
+
+  /* Typography */
+  --color-white-main: #FFFFFF;
+  --color-white-soft: #D8D8D8;
+  --color-silver: #9CA3AF;
+
+  /* Borders */
+  --color-space-border: rgba(255,255,255,0.12);
+  --color-space-border-hover: rgba(255,255,255,0.65);
+
+  /* Glow */
+  --color-space-glow: rgba(255,255,255,0.25);
+}
+
+
+/* Reset only for elements that need it */
+html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+   background: var(--space-black);
+   scroll-behavior: smooth;
+   scroll-padding-top: 120px;
+  
+}
+body{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: var(--pure-white);
+    background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(255, 255, 255, 0.10) 0%,
+      transparent 22%
+    ),
+    radial-gradient(
+      ellipse at 48% 45%,
+      rgba(180, 180, 180, 0.09) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 80% 15%,
+      rgba(255, 255, 255, 0.055) 0%,
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 10% 90%,
+      rgba(160, 160, 160, 0.07) 0%,
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #030303,
+      #0a0a0a 50%,
+      #030303
+    );
+
+  background-attachment: fixed;
+  overflow-x: hidden;
+
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+
+  background-image:
+    radial-gradient(1px 1px at 20% 30%,
+      rgba(255,255,255,.8) 99%, transparent),
+    radial-gradient(1px 1px at 70% 60%,
+      rgba(255,255,255,.7) 99%, transparent),
+    radial-gradient(2px 2px at 40% 80%,
+      rgba(255,255,255,.5) 99%, transparent),
+    radial-gradient(1px 1px at 90% 20%,
+      rgba(255,255,255,.8) 99%, transparent);
+
+  background-size: 250px 250px;
+  opacity: 0.4;
+}
+
+
+/* Remove default list styles globally */
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Remove default button styles */
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Consistent box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+} 
+
+
+.counter {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--space-black);
+  background: var(--silver);
+  border: 2px solid var(--silver);
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--soft-white);
+    color: var(--pure-white);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+.counter1 {
+  font-size: 16px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: var(--soft-white);
+  background: var(transparent);
+  border: 2px solid var(--charcoal);
+  transition: border-color 0.3s;
+  margin-bottom: 24px;
+
+  &:hover {
+    border-color: var(--pure-white);
+    color: var(--pure-white);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+
+/* a link hover animation  */
+ a.nav {
+  display: inline-block;  
+  text-decoration: none;
+  /* font-size: 18px; */
+  /* font-weight: 100; */
+  /* color: aliceblue; */
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Hover Effect Line */
+ a::before {
+  content: "";
+  position: absolute;
+  bottom: -5px; /* Top ki bajaye bottom behtar hai */
+  width: 0; 
+  border-bottom: 2px solid  #FFFFFF;
+  left: 0;
+  transition: width 0.3s ease; /* Hover par line chalane ke liye */
+}
+
+/* Hover karne par line poori ho jaye */
+ a.nav:hover::before {
+  width: 100%;
+}
+ a.nav:hover{
+  color: #FFFFFF;
+}
+
+/* a link hover animation  */
+ .underline {
+  display: inline-block;  
+  text-decoration: none;
+  /* font-size: 18px; */
+  /* font-weight: 100; */
+  /* color: aliceblue; */
+  position: relative;
+  transition: all 0.3s ease-in-out;
+}
+
+/* /* Hover Effect Line  */
+.underline::before {
+  content: "";
+  position: absolute;
+  bottom: -5px; /* Top ki bajaye bottom behtar hai */
+  width: 0; 
+  border-bottom: 2px solid  #FFFFFF;
+  left: 0;
+  transition: width 0.3s ease; /* Hover par line chalane ke liye */
+}
+
+/* Hover karne par line poori ho jaye */
+ .underline:hover::before {
+  width: 100%;
+}
+ .underline:hover{
+  color: #FFFFFF;
+}
+
+/* WebKit Browsers (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a; /* Dark background */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.14)
+  );
+  border-radius: 10px;
+  border: 2px solid #0a0a0a;
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.26)
+  );
+  transform: scale(1.1);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) #0a0a0a;
+}
