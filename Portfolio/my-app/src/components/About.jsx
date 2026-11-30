@@ -2,6 +2,7 @@ import React from "react";
 import Anime2 from "./Anime2";
 import Anime1 from "./Anime1"; 
 import { useRef } from "react";
+import {useState,useEffect} from "react"
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -76,6 +77,22 @@ useGSAP(() => {
   }, "-=0.2");
 
 }, { scope: aboutRef });
+
+const [isDesktop, setIsDesktop] = useState(() =>
+  typeof window !== "undefined"
+    ? window.matchMedia("(min-width: 768px)").matches
+    : false
+);
+
+useEffect(() => {
+  const mq = window.matchMedia("(min-width: 768px)");
+  const onChange = (e) => setIsDesktop(e.matches);
+
+  setIsDesktop(mq.matches);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}, []);
+
   return (
     <section
       ref={aboutRef}
@@ -83,9 +100,12 @@ useGSAP(() => {
       className="about-section relative z-10 flex min-h-screen items-center justify-center overflow-hidden bg-[#0a0a0a]/10 px-4 py-16 sm:px-6 sm:py-20 
       "
     >
-   <Anime2/> 
-      <Anime1/>
-   
+ {isDesktop && (
+  <>
+    <Anime1 />
+    <Anime2 />
+  </>
+)}
       
       <div className="z-10 mx-auto flex w-full max-w-6xl flex-col items-center justify-center gap-8 md:flex-row md:gap-16 lg:gap-24">
         {/* Profile Photo */}
