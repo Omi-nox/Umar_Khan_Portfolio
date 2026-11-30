@@ -13,6 +13,13 @@ import { SiTailwindcss, SiMongodb, SiJavascript } from "react-icons/si";
 import Anime1 from "./Anime1";
 import Anime2 from "./Anime2";
 
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const services = [
   {
     icon: <FaBrain className="text-3xl text-white/85" />,
@@ -43,8 +50,53 @@ const skills = [
 ];
 
 function Skills() {
+const skillsRef = useRef(null);
+
+useGSAP(() => {
+  const q = gsap.utils.selector(skillsRef);
+
+  gsap.from(q(".skills-heading"), {
+    y: 30,
+    opacity: 0,
+    duration: 0.6,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: q(".skills-heading")[0],
+      start: "top 85%",
+      toggleActions: "play none none reverse",
+    },
+  });
+
+  gsap.from(q(".service-card"), {
+    y: 40,
+    opacity: 0,
+    duration: 0.6,
+    stagger: 0.15,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: q(".services-grid")[0],
+      start: "top 80%",
+      toggleActions: "play none none reverse",
+    },
+  });
+
+  gsap.from(q(".skill-card"), {
+    y: 30,
+    opacity: 0,
+    scale: 0.95,
+    duration: 0.45,
+    stagger: 0.06,
+    ease: "power3.out",
+    scrollTrigger: {
+      trigger: q(".skills-grid")[0],
+      start: "top 85%",
+      toggleActions: "play none none reverse",
+    },
+  });
+}, { scope: skillsRef });
   return (
     <section
+    ref={skillsRef}
       id="skills"
       className="relative z-10 flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#0a0a0a]/50 px-6 py-20"
     >
@@ -53,21 +105,21 @@ function Skills() {
 
       <div className="z-10 flex w-full max-w-6xl flex-col gap-14">
         {/* Header */}
-        <div className="text-center">
+        <div className="skills-heading text-center">
           <p className="mb-2 text-xs tracking-widest text-white/55 uppercase sm:text-sm">
             What I Know
           </p>
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">
+          <h2 className=" text-3xl font-bold text-white sm:text-4xl">
             Skills &amp; <span className="text-white/75">Expertise</span>
           </h2>
         </div>
 
         {/* Core Focus / Services */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="services-grid grid grid-cols-1 gap-6 md:grid-cols-3">
           {services.map((service) => (
             <div
               key={service.title}
-              className="flex flex-col gap-3 rounded-xl border border-white/10 bg-[#0c0c0c]/85 p-6 transition-all duration-300 hover:border-white/30 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]"
+              className="service-card flex flex-col gap-3 rounded-xl border border-white/10 bg-[#0c0c0c]/85 p-6 transition-[border-color,box-shadow] duration-300 hover:border-white/30 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]"
             >
               {service.icon}
               <h3 className="text-base font-bold text-white md:text-lg">
@@ -81,11 +133,11 @@ function Skills() {
         </div>
 
         {/* Skill Badges */}
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="skills-grid grid grid-cols-2 gap-4 md:grid-cols-4">
           {skills.map((skill) => (
             <div
               key={skill.name}
-              className="flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-[#0c0c0c]/85 p-5 transition-all duration-300 hover:border-white/30 hover:shadow-[0_0_24px_rgba(255,255,255,0.04)]"
+              className="skill-card flex flex-col items-center gap-3 rounded-xl border border-white/10 bg-[#0c0c0c]/85 p-5 transition-[border-color,box-shadow] duration-300 hover:border-white/30 hover:shadow-[0_0_24px_rgba(255,255,255,0.04)]"
             >
               {skill.icon}
               <span className="text-sm font-medium text-white">

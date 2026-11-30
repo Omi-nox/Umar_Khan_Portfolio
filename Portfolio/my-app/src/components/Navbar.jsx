@@ -30,6 +30,7 @@ function Navbar() {
                     <Link to="/">{<span
                       href={`#${slug}`}
                       className="underline transition-colors duration-300 hover:text-white"
+                      onClick={()=>window.scrollTo({top: 0, behavior: 'smooth'})}
                     >
                       {name}
                     </span>}</Link>
@@ -38,6 +39,7 @@ function Navbar() {
                       {<span
                         href={`#${slug}`}
                         className="underline transition-colors duration-300 hover:text-white"
+                        onClick={()=>window.scrollTo({top: 0, behavior: 'smooth'})}
                       >
                         {name}
                       </span>}
@@ -92,6 +94,7 @@ function Navbar() {
                     <Link to="/">{<span
                       href={`#${slug}`}
                       className="underline transition-colors duration-300 hover:text-white"
+                      onClick={()=>window.scrollTo({top: 0, behavior: 'smooth'})}
                     >
                       {name}
                     </span>}</Link>
@@ -100,6 +103,7 @@ function Navbar() {
                       {<span
                         href={`#${slug}`}
                         className="underline transition-colors duration-300 hover:text-white"
+                        onClick={()=>window.scrollTo({top: 0, behavior: 'smooth'})}
                       >
                         {name}
                       </span>}

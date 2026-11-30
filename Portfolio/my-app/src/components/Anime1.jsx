@@ -74,7 +74,7 @@ const threadColors = [
     "rgba(245, 245, 245, "   // Moonlight White
 ];
 
-        const nodeCount=35;
+        const nodeCount=25;
         const nodes=Array.from({length:nodeCount}).map(()=>({
              x: Math.random() * (width || 800),        // Screen par random X jagah
             y: Math.random() * (height || 600),       // Screen par random Y jagah

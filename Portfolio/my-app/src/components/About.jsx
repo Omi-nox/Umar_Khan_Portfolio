@@ -30,7 +30,7 @@ useGSAP(() => {
     scrollTrigger: {
       trigger: aboutRef.current,
       start: "top 35%",
-      toggleActions: "play reverse restart reverse",
+      toggleActions: "play none none reverse",
     },
     defaults: {
       ease: "power3.out",
@@ -80,7 +80,7 @@ useGSAP(() => {
     <section
       ref={aboutRef}
       id="about"
-      className="about-section relative z-10 flex min-h-screen items-center justify-center overflow-hidden bg-[#0a0a0a]/10 px-4 py-16 sm:px-6 sm:py-20 border
+      className="about-section relative z-10 flex min-h-screen items-center justify-center overflow-hidden bg-[#0a0a0a]/10 px-4 py-16 sm:px-6 sm:py-20 
       "
     >
    <Anime2/> 

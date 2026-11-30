@@ -85,11 +85,11 @@ function Footer() {
               return (
                 <div key={index} className="transform text-sm text-white/65 transition-all duration-300 hover:translate-x-1 hover:text-white">
                   {name === "Home" ? (
-                    <Link to="/" className="inline-block ">
+                    <Link to="/" className="inline-block  " onClick={()=>window.scrollTo({top: 0, behavior: 'smooth'})}>
                       {name}
                     </Link>
                   ) : (
-                    <Link to={`/${name.replace(/\s+/g, '-').toLowerCase()}`}  className="inline-block ">
+                    <Link to={`/${name.replace(/\s+/g, '-').toLowerCase()}`}  className="inline-block " onClick={()=>window.scrollTo({top: 0, behavior: 'smooth'})}>
                      
                        
                         {name}

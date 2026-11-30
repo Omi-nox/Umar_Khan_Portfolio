@@ -4,6 +4,8 @@ import { useRef,useEffect, useState } from "react";
 import { VscTerminal } from "react-icons/vsc";
 import { FiArrowRight } from "react-icons/fi";
 import Terminal from "./terminal";
+import { Link } from "react-router-dom";
+
 
 import gsap from "gsap";
 import {useGSAP} from "@gsap/react";
@@ -106,17 +108,36 @@ useGSAP(() => {
   .from(q(".hero-terminal"), {
     x: 35,
     opacity: 0,
-    duration: 0.2,
+    duration: 0.6,
   }, "-=0.5");
 
 }, { scope: heroRef });
 
+const [isDesktop, setIsDesktop] = useState(() =>
+  typeof window !== "undefined"
+    ? window.matchMedia("(min-width: 768px)").matches
+    : false
+);
+
+useEffect(() => {
+  const mq = window.matchMedia("(min-width: 768px)");
+  const onChange = (e) => setIsDesktop(e.matches);
+
+  setIsDesktop(mq.matches);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}, []);
+
   
   return (
 
-    <section ref={heroRef} id="home" className="relative min-h-screen bg-[#0a0a0a]/10 flex items-center justify-center px-6 overflow-hidden border">
-      <Anime1 />
-      <Anime2  />
+    <section ref={heroRef} id="home" className="relative min-h-screen bg-[#0a0a0a]/10 flex items-center justify-center px-6 overflow-hidden ">
+      {isDesktop && (
+  <>
+    <Anime1 />
+    <Anime2 />
+  </>
+)}
       <div className="relative z-10 max-w-6xl w-full grid md:grid-cols-2 grid-cols-1 text-sm mt-20  md:gap-10  ">
         <div className="flex flex-col w-full justify-start items-start gap-5 ">
           <div className="hero-badge inline-flex items-center gap-2 border border-soft rounded-xl px-2 py-1 mt-5">
@@ -150,7 +171,9 @@ useGSAP(() => {
   type="button"
   className="counter group mt-6 w-fit inline-flex items-center gap-2 rounded-lg border border-white/20 bg-zinc-900/90 px-5 py-2.5 text-sm font-medium text-white transition duration-200 hover:border-white/50 hover:bg-white/10"
 >
-  <span>Explore Projects</span>
+  <Link to={"/projects"} onClick={()=>window.scrollTo({top: 0, behavior: 'smooth'})} >
+  <span>Explore Projects</span></Link>
+  
   <FiArrowRight className="text-base transition-transform duration-200 group-hover:translate-x-1" />
 </button>
  <button
@@ -167,7 +190,7 @@ useGSAP(() => {
             </div>
 
         </div>
-        <div className="hero-terminal p-2 border">
+        <div className="hero-terminal p-2 ">
            <Terminal/>  
         </div>
          
