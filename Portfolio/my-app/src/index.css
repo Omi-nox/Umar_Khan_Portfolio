@@ -144,10 +144,10 @@ button {
 }
 .counter1 {
   font-size: 16px;
-  padding: 5px 10px;
+  padding: 12px 20px;
   border-radius: 5px;
   color: var(--soft-white);
-  background: var(transparent);
+  background: transparent;
   border: 2px solid var(--charcoal);
   transition: border-color 0.3s;
   margin-bottom: 24px;
