@@ -178,7 +178,7 @@ useEffect(() => {
 </button>
  <button
   type="button"
-  className="counter1 group mt-6 w-fit inline-flex items-center gap-2 rounded-lg border border-white/20 bg-zinc-900/90 px-5 py-2.5 text-sm font-medium text-white transition duration-200 hover:border-white/50 hover:bg-white/10"
+  className="counter1 group mt-6 w-fit inline-flex items-center gap-2 rounded-lg border border-white/20 bg-zinc-900/90 px-5 py-3 text-sm font-medium text-white transition duration-200 hover:border-white/50 hover:bg-white/10"
   onClick={()=>(
     window.open("/my-cv.pdf","_blank","noopener noreferrer")
   )}          
